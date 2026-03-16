@@ -1,32 +1,38 @@
 const awards = [
-  'Award or recognition title',
-  'Competition result or scholarship',
-  'Certification or notable milestone',
+  {
+    title: 'Multiple hackathon wins in the Viction ecosystem',
+    note: 'Recognition for strong execution on product and protocol challenges in competitive build environments.',
+  },
+  {
+    title: 'Multiple hackathon wins in the Solana ecosystem',
+    note: 'Validated technical depth across ecosystem-specific tooling, speed, and system design constraints.',
+  },
+  {
+    title: 'Consistent delivery across advanced cryptography topics',
+    note: 'A practical edge in ZKP, MPC, homomorphic encryption, and account abstraction-oriented work.',
+  },
 ]
 
 function AwardsSection() {
   return (
-    <section
-      id="awards"
-      className="fade-up section-shell scroll-mt-28 px-2 py-8 sm:px-4"
-    >
-      <div className="section-grid">
-        <div>
-          <p className="section-label">Awards</p>
-          <h2 className="section-title">
-            Personal achievements in a clear, lightweight format.
-          </h2>
-        </div>
-        <div className="glass-panel divide-y divide-black/8 p-2">
-          {awards.map((item) => (
-            <div key={item} className="px-4 py-5">
-              <p className="text-base font-medium text-black">{item}</p>
-              <p className="mt-1 text-sm leading-6 text-black/60">
-                Add the year, organizer, and why it matters.
-              </p>
+    <section id="awards" className="content-section">
+      <div className="section-heading">
+        <p className="section-label">Recognition</p>
+        <h2 className="section-title">
+          Competitive results that support the engineering narrative, not just decorate it.
+        </h2>
+      </div>
+
+      <div className="awards-list">
+        {awards.map((award, index) => (
+          <article key={award.title} className="award-row">
+            <span className="award-row__index">0{index + 1}</span>
+            <div>
+              <h3 className="award-row__title">{award.title}</h3>
+              <p className="award-row__note">{award.note}</p>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   )

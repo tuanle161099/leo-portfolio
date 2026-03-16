@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ArrowUpRight, Menu } from 'lucide-react'
 import AboutSection from './components/AboutSection'
 import AwardsSection from './components/AwardsSection'
 import ContactSection from './components/ContactSection'
@@ -7,9 +8,9 @@ import WorkSection from './components/WorkSection'
 
 const navigationItems = [
   { label: 'About', href: '#about' },
-  { label: 'Skill', href: '#skill' },
-  { label: 'Work', href: '#work' },
-  { label: 'Awards', href: '#awards' },
+  { label: 'Skills', href: '#skill' },
+  { label: 'Selected Work', href: '#work' },
+  { label: 'Recognition', href: '#awards' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -31,33 +32,40 @@ function App() {
   }, [])
 
   return (
-    <main className="min-h-screen bg-white font-sans text-black">
-      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-        <header className="sticky top-4 z-50 fade-up">
-          <div className="glass-nav mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-[1.75rem] px-4 py-3 font-mono sm:px-5">
-            <a
-              href="#about"
-              className="shrink-0 text-sm font-semibold tracking-[0.24em] text-black/80 uppercase"
-            >
-              Leo
+    <main className="app-shell">
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+
+      <div className="page-frame">
+        <header className="site-header fade-up">
+          <a href="#about" className="brand-mark">
+            <span className="brand-mark__monogram">LT</span>
+            <span>
+              <strong>Le Thanh Tuan</strong>
+              <small>Senior blockchain engineer</small>
+            </span>
+          </a>
+
+          <nav className="site-nav">
+            {navigationItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`site-nav__link ${activeSection === item.href.slice(1) ? 'is-active' : ''}`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="site-header__actions">
+            <a href="#contact" className="primary-cta">
+              Start a conversation
+              <ArrowUpRight size={16} />
             </a>
-            <nav className="hidden items-center gap-2 md:flex">
-              {navigationItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`liquid-link ${activeSection === item.href.slice(1) ? 'is-active' : ''}`}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-            <a
-              href="#contact"
-              className="rounded-full bg-black px-4 py-2 text-sm font-medium text-white transition hover:scale-[1.02] hover:bg-black/90"
-            >
-              Let&apos;s talk
-            </a>
+            <button type="button" className="mobile-menu-button" aria-label="Navigation menu">
+              <Menu size={18} />
+            </button>
           </div>
         </header>
 
@@ -66,6 +74,11 @@ function App() {
         <WorkSection />
         <AwardsSection />
         <ContactSection />
+
+        <footer className="site-footer fade-up">
+          <p>Built for protocol, product, and high-trust engineering work.</p>
+          <a href="#about">Back to top</a>
+        </footer>
       </div>
     </main>
   )
